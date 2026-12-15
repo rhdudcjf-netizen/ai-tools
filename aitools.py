@@ -221,10 +221,10 @@ def browser(a):
 def check(_):
     rows = []
 
-    def probe(name, fn):
+    def probe(name, fn, ok_codes=()):
         try:
             r = fn()
-            ok = r.status_code < 400
+            ok = r.status_code < 400 or r.status_code in ok_codes
             rows.append((name, "OK" if ok else f"실패 (HTTP {r.status_code})"))
         except Exception as e:  # noqa: BLE001
             rows.append((name, f"실패 ({type(e).__name__})"))
@@ -234,7 +234,9 @@ def check(_):
     probe("Perplexity", lambda: requests.post(f"{PPLX}/search", headers=pplx_headers(), timeout=60,
                                               json={"query": "test", "max_results": 1}))
     probe("Higgsfield", lambda: requests.get(
-        f"{HF}/requests/00000000-0000-0000-0000-000000000000/status", headers=hf_headers(), timeout=60))
+        f"{HF}/requests/00000000-0000-0000-0000-000000000000/status", headers=hf_headers(), timeout=60),
+        # 없는 요청 ID로 조회: 인증이 통과하면 404, 키가 없으면 401. 크레딧을 쓰지 않는다.
+        ok_codes=(404,))
     probe("Blotato", lambda: requests.get(f"{BL}/users/me/accounts", headers=bl_headers(), timeout=60))
     try:
         subprocess.run(["node", str(HERE / "browser.js"), "check"], check=True,
