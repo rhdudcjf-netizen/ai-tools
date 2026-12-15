@@ -52,6 +52,20 @@ aitools browser text https://example.com
 
 `--dry-run`을 붙이면 Blotato에 실제로 보내지 않고 요청 내용만 보여 줍니다. 실제 게시 전에 먼저 확인하세요.
 
+## 네이버 캘린더 조회
+
+일정의 기준은 네이버 캘린더입니다. 구글 캘린더는 필요할 때만 네이버에 맞춰 동기화합니다.
+
+```bash
+python3 naver_calendar.py                        # 오늘부터 7일
+python3 naver_calendar.py 2026-12-15 2027-01-15  # 기간 지정 (끝 날짜 미포함)
+python3 naver_calendar.py --json                 # JSON 출력
+```
+
+- 인증: 클라우드 환경 네트워크 시크릿 `caldav.calendar.naver.com` (Basic: 네이버 아이디 + 애플리케이션 비밀번호). 그 밖의 곳에서는 `NAVER_ID`, `NAVER_APP_PASSWORD` 환경 변수.
+- 필요 패키지: `pip install icalendar recurring_ical_events`
+- 음력 일정은 네이버가 해마다 실제 날짜로 저장해 두므로 그대로 펼쳐집니다.
+
 ## API 키 설정
 
 키는 코드나 채팅에 넣지 않습니다. 둘 중 하나로 설정하세요.
