@@ -90,3 +90,7 @@ python3 naver_calendar.py --json                 # JSON 출력
 ## 참고 문서
 
 `docs/` 폴더에 각 서비스의 공식 API 문서 사본이 있습니다 (2026-12-13 기준).
+
+## ai-team
+
+7개 부서 AI 팀(스킬 42개, 부서 전문가 7명) 설정은 [`ai-team/`](ai-team/README.md) 폴더에 있습니다.
