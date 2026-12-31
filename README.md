@@ -87,6 +87,17 @@ python3 naver_calendar.py --json                 # JSON 출력
 - Higgsfield: https://console.higgsfield.ai
 - Blotato: https://my.blotato.com/settings/api
 
+## 꽃숨 비서 플러그인
+
+`plugins/kkotsum-assistant`는 Claude에서 쓰는 플러그인입니다. 결제와 송금은 하지 않습니다.
+
+| 스킬 | 하는 일 |
+|---|---|
+| `order-intake` | 주문 글이나 캡처를 '거래장부' 시트와 캘린더에 입력 |
+| `payment-followup` | 미수금 목록, 안내 문구, 수금 완료 처리 |
+| `sns-promo` | 사진으로 SNS 글을 만들고 허락 후 게시 |
+| `automation-check` | 예약 작업과 연결 상태 점검 |
+
 ## 참고 문서
 
 `docs/` 폴더에 각 서비스의 공식 API 문서 사본이 있습니다 (2026-12-13 기준).

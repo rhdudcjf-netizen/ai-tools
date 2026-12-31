@@ -1,0 +1,5 @@
+{
+  "name": "kkotsum-assistant",
+  "version": "0.1.0",
+  "description": "꽃숨 운영 비서: 주문 접수, 미수금 확인, SNS 홍보, 자동화 점검. 결제와 송금은 하지 않습니다."
+}
